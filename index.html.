@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZE CHI | Social Media</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#fff;
+ color:#111;
+ text-align:center;
+}
+header{
+ padding:25px;
+ font-size:30px;
+ font-weight:900;
+ letter-spacing:5px;
+ border-bottom:1px solid #eee;
+}
+main{padding:70px 20px}
+h1{font-size:42px}
+p{color:#777;line-height:1.7}
+button{
+ background:#000;color:white;
+ border:0;border-radius:12px;
+ padding:17px 30px;
+ font-size:16px;font-weight:bold;
+}
+footer{padding:30px;color:#999}
+</style>
+</head>
+<body>
+<header>ZE CHI</header>
+<main>
+<h1>Connect. Share. Discover.</h1>
+<p>Welcome to ZE CHI.<br>
+Your social world starts here.</p>
+<a href="ze-chi.apk" download>
+<button>DOWNLOAD FOR ANDROID</button>
+</a>
+<p>Free download • Android</p>
+</main>
+<footer>© 2027 ZE CHI</footer>
+</body>
+</html>
