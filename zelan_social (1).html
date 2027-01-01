@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZELAN SOCIAL</title>
+<style>
+
+*{box-sizing:border-box;margin:0}
+:root{--ink:#171717;--muted:#777;--line:#ececec;--paper:#fff;--soft:#fafafa;--accent:#ff315c}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f7f7f7;color:var(--ink);max-width:100%;padding:0 0 82px}
+#app-shell{max-width:1180px;margin:auto;min-height:100vh}
+header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);padding:15px 24px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+#title{font-family:Georgia,serif;font-size:29px;letter-spacing:-1.3px;font-weight:800}
+#view{max-width:660px;margin:0 auto;padding:24px 18px 36px}
+nav{position:fixed;z-index:10;bottom:0;left:0;right:0;max-width:100%;margin:auto;display:flex;justify-content:center;gap:0;background:rgba(255,255,255,.96);backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:5px max(8px,env(safe-area-inset-right)) calc(5px + env(safe-area-inset-bottom))}
+button,input,textarea{font:inherit;color:var(--ink)}
+button{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 15px;margin:5px 6px 5px 0;font-weight:650;cursor:pointer;transition:transform .15s,background .15s,border-color .15s}
+button:active{transform:scale(.97)}
+button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+button:disabled{opacity:.55;cursor:wait}
+nav button{flex:1;max-width:130px;border:0;border-radius:12px;margin:0;padding:11px 5px;font-size:12px;background:transparent;color:#555}
+nav button.on{background:#f0f0f0;color:#111}
+input,textarea{width:100%;border:1px solid #e4e4e4;background:#fafafa;border-radius:12px;padding:13px 14px;margin:7px 0 12px;outline:none}
+input:focus,textarea:focus{border-color:#999;background:#fff}
+article{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;margin:0 0 20px;overflow:hidden;box-shadow:0 3px 14px rgba(0,0,0,.025)}
+article>img,article>video{display:block;width:calc(100% + 28px);margin:12px -14px;max-height:72vh;object-fit:cover;background:#111}
+article>p{line-height:1.5;margin:10px 0}
+article button{font-size:13px}
+p{margin:8px 0;line-height:1.5}
+h2{font-size:22px;letter-spacing:-.5px;margin:8px 0 12px}
+#toast{position:fixed;bottom:88px;left:16px;right:16px;max-width:488px;margin:auto;background:#171717;color:#fff;border-radius:14px;padding:13px 16px;z-index:20;box-shadow:0 8px 30px #0002}
+#toast:empty{display:none}
+#view>button.on{background:var(--accent);border-color:var(--accent)}
+#view>p{color:var(--muted)}
+.story-strip{display:flex;gap:15px;overflow-x:auto;padding:5px 2px 18px;margin-bottom:6px;scrollbar-width:none}
+.story-strip::-webkit-scrollbar{display:none}
+.story{flex:0 0 66px;text-align:center;font-size:11px;color:#555;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.story-ring{width:62px;height:62px;border-radius:50%;padding:3px;margin:0 auto 5px;background:linear-gradient(135deg,#ffb347,#ff315c,#9b51e0)}
+.story-ring span{display:grid;place-items:center;width:100%;height:100%;border:2px solid #fff;border-radius:50%;background:#f0e8e5;color:#333;font-size:20px;font-weight:750}
+.feed-user{display:flex;align-items:center;gap:10px;font-weight:700}
+.avatar{width:36px;height:36px;border-radius:50%;display:inline-grid;place-items:center;background:linear-gradient(135deg,#ffd6a5,#f08ab5);color:#fff;font-weight:800;flex:0 0 36px}
+.feed-actions{display:flex;align-items:center;gap:5px}
+.feed-actions button{border:0;padding:7px 9px;font-size:18px;margin:0;background:transparent}
+.feed-actions button.on{color:var(--accent);background:transparent}
+input[type=file]{background:#fff}
+label{display:flex;align-items:center;gap:8px;margin:12px 0}
+label input{width:auto}
+@media(min-width:850px){body{padding-left:245px}nav{position:fixed;left:0;right:auto;top:0;bottom:0;width:220px;max-width:220px;display:flex;flex-direction:column;justify-content:flex-start;padding:100px 14px 20px;border-top:0;border-right:1px solid var(--line)}nav button{max-width:none;text-align:left;padding:16px 18px;font-size:15px;flex:none}#view{padding-top:34px}header{padding-left:34px}}
+@media(max-width:520px){header{padding:13px 16px}#title{font-size:26px}#view{padding:16px 10px 26px}article{border-radius:14px;padding:12px;margin-bottom:14px}article>img,article>video{width:calc(100% + 24px);margin:10px -12px}}
+
+.avatar img,.story-ring img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.story{cursor:pointer}
+#viewer{position:fixed;inset:0;z-index:30;background:#000;display:grid;place-items:center}
+#viewer img,#viewer video{max-width:100%;max-height:100vh}
+#viewer button{position:absolute;top:12px;right:12px}
+</style></head><body>
+<div id="app-shell"><header><span id="title">ZELAN</span><span id="top" hidden><button type="button" id="act">♡</button><button type="button" id="dm">✉</button></span></header><main id="view">Loading…</main></div><nav id="nav"></nav><div id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+let timer;
+const errors=[[/invalid login/i,'E-mail ou mot de passe incorrect.'],[/email not confirmed/i,'Confirmez votre e-mail avant de vous connecter.'],[/duplicate key.*username/i,'Ce pseudo est déjà pris.'],[/already registered/i,'Un compte existe déjà avec cet e-mail.'],[/rate limit/i,'Trop de tentatives. Réessayez plus tard.'],[/^not allowed$/,'Ce compte est privé : abonnez-vous et attendez son accord.']];
+function say(m){
+  m=errors.find(e=>e[0].test(m))?.[1]??m;
+  if(/fetch|network/i.test(m))m='Connexion impossible à Supabase. Ouvrez ce fichier dans Chrome ou Safari, avec internet.';
+  $('toast').textContent=m;clearTimeout(timer);timer=setTimeout(()=>$('toast').textContent='',6000);
+}
+function el(tag,props={},...kids){const n=Object.assign(document.createElement(tag),props);n.append(...kids);return n}
+function btn(text,fn,on){
+  const b=el('button',{type:'button',textContent:text,className:on?'on':''});
+  b.onclick=async()=>{if(b.disabled)return;const label=b.textContent;b.disabled=true;b.textContent='…';try{await fn()}catch(e){say(e.message)}b.disabled=false;b.textContent=label};
+  return b;
+}
+const input=(placeholder,type='text',value='')=>el('input',{placeholder,type,value});
+const ok=r=>{if(r.error)throw r.error;return r.data};
+let db,me,tab='Home',turn=0;
+
+function auth(){
+  $('nav').replaceChildren();$('top').hidden=true;
+  const name=input('Username (new accounts)'),email=input('Email','email'),pass=input('Password','password'),code=input('Reset code from email');
+  const creds=()=>({email:email.value.trim(),password:pass.value});
+  $('view').replaceChildren(name,email,pass,
+    btn('Log in',async()=>ok(await db.auth.signInWithPassword(creds())),true),
+    btn('Create account',async()=>{
+      const u=name.value.trim().toLowerCase();
+      if(!email.value.trim()||!/^\S+@\S+\.\S+$/.test(email.value.trim()))throw Error('Enter a valid email address.');
+      if(!/^[a-z0-9_.]{3,30}$/.test(u))throw Error('Username: 3 to 30 of a-z, 0-9, dot or underscore.');
+      if(pass.value.length<8)throw Error('Use at least 8 characters for the password.');
+      if(!ok(await db.rpc('username_available',{name:u})))throw Error('That username is taken.');
+      const d=ok(await db.auth.signUp({...creds(),options:{data:{username:u}}}));
+      if(!d.session)say('Check your email to confirm, then log in.');
+    }),
+    el('p',{textContent:'Forgot your password? Enter your email, send a code, then enter the code and a new password.'}),
+    btn('Send code',async()=>{ok(await db.auth.resetPasswordForEmail(email.value.trim()));say('If that account exists, a code is on its way.')}),
+    code,
+    btn('Set new password',async()=>{
+      if(pass.value.length<8)throw Error('Use at least 8 characters.');
+      ok(await db.auth.verifyOtp({email:email.value.trim(),token:code.value.trim(),type:'recovery'}));
+      ok(await db.auth.updateUser({password:pass.value}));say('Password changed.');
+    }));
+}
+
+function face(p,cls='avatar'){
+  const n=el('span',{className:cls});
+  if(p?.avatar_url)n.append(el('img',{src:p.avatar_url,alt:''}));else n.textContent=(p?.username||'Z')[0].toUpperCase();
+  return n;
+}
+async function upload(bucket,f){
+  if(!f)throw Error('Choose a file.');
+  if(f.size>(bucket==='avatars'?5242880:52428800))throw Error('File too large.');
+  const path=`${me}/${Date.now()}-${Math.random().toString(36).slice(2)}`;
+  ok(await db.storage.from(bucket).upload(path,f,{contentType:f.type}));
+  return path;
+}
+function picker(accept,fn){const i=el('input',{type:'file',accept});i.onchange=async()=>{try{await fn(i.files[0])}catch(e){say(e.message)}};i.click()}
+async function viewStory(x){
+  const src=ok(await db.storage.from('media').createSignedUrl(x.media_path,600)).signedUrl;
+  const box=el('div',{id:'viewer'});
+  box.append(x.media_type==='video'?el('video',{src,autoplay:true,controls:true,playsInline:true}):el('img',{src,alt:'Story'}),btn('✕',async()=>box.remove()));
+  document.body.append(box);
+}
+async function stories(){
+  const rows=ok(await db.from('stories').select('user_id,media_path,media_type,profiles!stories_user_id_fkey(username,avatar_url)').gt('expires_at',new Date().toISOString()).order('created_at',{ascending:false}));
+  const item=(p,label,fn)=>el('div',{className:'story',onclick:()=>Promise.resolve(fn()).catch(e=>say(e.message))},el('div',{className:'story-ring'},face(p,'')),el('span',{textContent:label}));
+  const add=()=>picker('image/jpeg,image/png,image/webp,video/mp4,video/quicktime',async f=>{
+    say('Uploading…');
+    const path=await upload('media',f);
+    ok(await db.from('stories').insert({media_path:path,media_type:f.type.startsWith('video')?'video':'image'}));
+    say('Story published.');await show();
+  });
+  return el('div',{className:'story-strip'},item({username:'+'},'Add story',add),...rows.map(x=>item(x.profiles,x.user_id===me?'You':x.profiles.username,()=>viewStory(x))));
+}
+
+async function posts(build){
+  const q=db.from('posts').select('*,profiles!posts_user_id_fkey(username,avatar_url),likes(user_id),comments(body,profiles!comments_user_id_fkey(username))').order('created_at',{ascending:false}).limit(20);
+  const rows=ok(await build(q));
+  if(!rows.length)return [el('p',{textContent:'No posts yet.'})];
+  const paths=rows.map(p=>p.media_path).filter(Boolean);
+  const signed=paths.length?ok(await db.storage.from('media').createSignedUrls(paths,3600)):[];
+  const urlByPath=new Map(paths.map((path,i)=>[path,signed[i]?.signedUrl]));
+  return rows.map((p)=>{
+    const src=urlByPath.get(p.media_path);
+    const media=src?(p.media_type==='video'?el('video',{src,controls:true,playsInline:true,preload:'metadata'}):el('img',{src,alt:p.caption||'Post media',loading:'lazy'})):el('p',{textContent:'Media unavailable.'});
+    const liked=(p.likes||[]).some(l=>l.user_id===me);
+    const text=input('Add a comment');text.maxLength=300;
+    const head=el('div',{className:'feed-user'},face(p.profiles),btn(p.profiles?.username||'User',()=>openPage(()=>person(p.user_id))));
+    if(media.tagName==='IMG')media.ondblclick=()=>{if(!liked)db.from('likes').insert({post_id:p.id}).then(()=>show()).catch(e=>say(e.message))};
+    const actions=el('div',{className:'feed-actions'});
+    const likeBtn=btn(`${liked?'♥':'♡'} ${((p.likes)||[]).length}`,async()=>{
+        ok(await(liked?db.from('likes').delete().match({post_id:p.id,user_id:me}):db.from('likes').insert({post_id:p.id})));await show();
+      },liked);
+    actions.append(likeBtn);
+    const card=el('article',{},head,media,actions,el('p',{textContent:p.caption||''}),
+      ...(p.user_id===me?[(armed=>btn('Delete',async()=>{
+        if(!armed){armed=true;say('Tap Delete again to confirm.');return}
+        ok(await db.from('posts').delete().eq('id',p.id));ok(await db.storage.from('media').remove([p.media_path]));await show();say('Post deleted.');
+      }))(false)]:[]),
+      ...(p.comments||[]).map(c=>el('p',{textContent:`${c.profiles?.username||'User'}: ${c.body}`})),
+      text,btn('Comment',async()=>{if(!text.value.trim())return;ok(await db.from('comments').insert({post_id:p.id,body:text.value.trim()}));text.value='';await show()}));
+    return card;
+  });
+}
+
+const pages={
+  async Home(){
+    const f=ok(await db.from('follows').select('following_id').match({follower_id:me,status:'accepted'}));
+    return [await stories(),...await posts(q=>q.in('user_id',[me,...f.map(x=>x.following_id)]))];
+  },
+  async Activity(){
+    const rows=ok(await db.from('notifications').select('type,actor_id,created_at,profiles!notifications_actor_id_fkey(username,avatar_url)').order('created_at',{ascending:false}).limit(30));
+    ok(await db.from('notifications').update({read_at:new Date().toISOString()}).eq('user_id',me).is('read_at',null));
+    const text={follow:'followed you or asked to',like:'liked your post',comment:'commented on your post'};
+    if(!rows.length)return [el('p',{textContent:'No activity yet.'})];
+    return rows.map(n=>el('div',{className:'feed-user'},face(n.profiles),btn(`${n.profiles.username} ${text[n.type]}`,()=>openPage(()=>person(n.actor_id)))));
+  },
+  async Reels(){return posts(q=>q.eq('media_type','video'))},
+  async Search(){
+    const q=input('Username or caption'),out=el('div');
+    return [q,btn('Search',async()=>{
+      const term=q.value.trim().replace(/[%_\\]/g,'\\$&');
+      if(!term)throw Error('Type something to search.');
+      const people=ok(await db.from('profiles').select('id,username').ilike('username',`%${term}%`).neq('id',me).limit(20));
+      const found=await posts(x=>x.ilike('caption',`%${term}%`));
+      out.replaceChildren(el('p',{textContent:'People'}),...(people.length?people.map(p=>btn(p.username,()=>openPage(()=>person(p.id)))):['No one found.']),el('p',{textContent:'Posts'}),...found);
+    },true),out];
+  },
+  async Chats(){
+    const rows=ok(await db.from('conversations').select('id,conversation_members(user_id,profiles!conversation_members_user_id_fkey(username))').order('created_at',{ascending:false}));
+    if(!rows.length)return [el('p',{textContent:'No conversations yet. Find someone in Search, open their profile and tap Message.'})];
+    return rows.map(c=>{
+      const names=c.conversation_members.filter(m=>m.user_id!==me).map(m=>m.profiles.username).join(', ')||'Conversation';
+      return btn(names,()=>openPage(()=>chat(c.id,names)));
+    });
+  },
+  async Create(){
+    const file=el('input',{type:'file',accept:'image/jpeg,image/png,image/webp,video/mp4,video/quicktime'}),cap=el('textarea',{placeholder:'Caption',maxLength:500});
+    return [file,cap,btn('Publish',async()=>{
+      const f=file.files[0];
+      if(!f)throw Error('Choose a photo or video.');
+      if(!['image/jpeg','image/png','image/webp','video/mp4','video/quicktime'].includes(f.type))throw Error('Format non accepté. Utilisez JPEG, PNG, WebP, MP4 ou MOV.');
+      if(f.size>52428800)throw Error('Files must be under 50 MB.');
+      const path=`${me}/${Date.now()}-${Math.random().toString(36).slice(2)}`;
+      ok(await db.storage.from('media').upload(path,f,{contentType:f.type}));
+      const r=await db.from('posts').insert({media_path:path,media_type:f.type.startsWith('video')?'video':'image',caption:cap.value.trim()});
+      if(r.error){await db.storage.from('media').remove([path]);throw r.error}
+      await show('Home');say('Post published.');
+    },true)];
+  },
+  async Profile(){
+    const p=ok(await db.from('profiles').select('username,bio,is_private,avatar_url').eq('id',me).single());
+    const name=input('Username','text',p.username),bio=input('Biography','text',p.bio||''),priv=el('input',{type:'checkbox',checked:!!p.is_private});
+    priv.style.width='auto';bio.maxLength=150;
+    const asks=ok(await db.from('follows').select('follower_id,profiles!follows_follower_id_fkey(username)').match({following_id:me,status:'pending'}));
+    const count=async(t,m)=>{const r=await db.from(t).select('*',{count:'exact',head:true}).match(m);ok(r);return r.count};
+    const [np,nf,ng]=await Promise.all([count('posts',{user_id:me}),count('follows',{following_id:me,status:'accepted'}),count('follows',{follower_id:me,status:'accepted'})]);
+    const photo=btn('Change photo',async()=>picker('image/jpeg,image/png,image/webp',async f=>{
+      const path=await upload('avatars',f);
+      ok(await db.from('profiles').update({avatar_url:db.storage.from('avatars').getPublicUrl(path).data.publicUrl}).eq('id',me));await show();
+    }));
+    return [el('div',{className:'feed-user'},face(p),el('span',{textContent:`${np} posts · ${nf} followers · ${ng} following`})),photo,name,bio,el('label',{},priv,' Private account'),el('p'),
+      btn('Save profile',async()=>{
+        const u=name.value.trim().toLowerCase();
+        if(!/^[a-z0-9_.]{3,30}$/.test(u))throw Error('Username: 3 to 30 of a-z, 0-9, dot or underscore.');
+        ok(await db.from('profiles').update({username:u,bio:bio.value.trim(),is_private:priv.checked}).eq('id',me));
+        say('Saved.');await show();
+      },true),
+      btn('Log out',async()=>ok(await db.auth.signOut())),
+      ...asks.map(a=>el('p',{textContent:a.profiles.username+' wants to follow you '},btn('Accept',async()=>{ok(await db.from('follows').update({status:'accepted'}).match({follower_id:a.follower_id,following_id:me}));await show()}))),
+      ...await posts(q=>q.eq('user_id',me))];
+  }
+};
+
+async function person(id){
+  const p=ok(await db.from('profiles').select('username,bio,is_private').eq('id',id).single());
+  const f=ok(await db.from('follows').select('status').match({follower_id:me,following_id:id}).maybeSingle());
+  const canView=!p.is_private||id===me||f?.status==='accepted';
+  const nodes=[el('h2',{textContent:p.username}),el('p',{textContent:p.bio||''})];
+  if(id!==me)nodes.push(
+    btn(!f?'Follow':f.status==='accepted'?'Unfollow':'Cancel request',async()=>{
+      ok(await(f?db.from('follows').delete().match({follower_id:me,following_id:id}):db.from('follows').insert({following_id:id})));await show();
+    },!f),
+    btn('Message',async()=>{
+      const mine=ok(await db.from('conversations').select('id,conversation_members(user_id)').eq('is_group',false));
+      const old=mine.find(c=>c.conversation_members.some(m=>m.user_id===me)&&c.conversation_members.some(m=>m.user_id===id));
+      const cid=old?old.id:ok(await db.rpc('create_conversation',{others:[id]}));
+      await openPage(()=>chat(cid,p.username));
+    }));
+  if(!canView)nodes.push(el('p',{textContent:f?.status==='pending'?'Follow request pending.':'This account is private. Follow to see its posts.'}));
+  else nodes.push(...await posts(q=>q.eq('user_id',id)));
+  return nodes;
+}
+async function chat(id,name){
+  const list=el('div'),box=input('Write a message');box.maxLength=2000;
+  const load=async()=>{
+    const m=ok(await db.from('messages').select('body,sender_id,created_at').eq('conversation_id',id).order('created_at',{ascending:false}).limit(50));
+    list.replaceChildren(...m.reverse().map(x=>el('p',{textContent:`${x.sender_id===me?'You':name}: ${x.body} · ${new Date(x.created_at).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}`})));
+  };
+  const visit=turn;
+  await load();
+  if(visit===turn)live=db.channel('c'+id+Date.now()).on('postgres_changes',{event:'INSERT',schema:'public',table:'messages',filter:'conversation_id=eq.'+id},()=>load().catch(e=>say(e.message))).subscribe();
+  const send=btn('Send',async()=>{
+    const body=box.value.trim();if(!body)throw Error('Write a message first.');
+    ok(await db.from('messages').insert({conversation_id:id,body}));box.value='';await load();
+  },true);
+  box.onkeydown=e=>{if(e.key==='Enter')send.click()};
+  return [btn('Back',()=>show(tab)),el('h2',{textContent:name}),list,box,send];
+}
+let sub=null,live=null,alerts=null;
+$('act').onclick=()=>show('Activity');$('dm').onclick=()=>show('Chats');
+function leave(){if(live){db.removeChannel(live);live=null}}
+async function openPage(page){sub=page;$('view').replaceChildren();scrollTo(0,0);await show()}
+async function show(name){
+  if(name){sub=null;tab=name;$('view').replaceChildren();scrollTo(0,0)}
+  leave();$('top').hidden=false;
+  name=tab;
+  const mine=++turn,user=me;
+  $('title').textContent=name==='Home'?'ZELAN':name;
+  const navNames={Home:'⌂  Home',Search:'⌕  Search',Create:'＋  Create',Reels:'▷  Reels',Profile:'◉  Profile'};
+  $('nav').replaceChildren(...Object.keys(pages).filter(k=>!['Chats','Activity'].includes(k)).map(k=>btn(navNames[k]||k,()=>show(k),k===name)));
+  if(!$('view').childElementCount)$('view').textContent='Loading…';
+  let nodes;
+  try{nodes=sub?await sub():await pages[name]();if(sub&&!nodes.some(n=>n.textContent==='Back'))nodes.unshift(btn('Back',()=>show(tab)))}catch(e){nodes=[el('p',{textContent:e.message}),btn('Try again',()=>show())]}
+  if(mine===turn&&user===me)$('view').replaceChildren(...nodes);
+}
+
+try{
+  const cfg=['https://kfafzvslranfblirsxoh.supabase.co','sb_publishable_-a4o9z20YJKQL8yMhDm3Qg_idBjXcBl'];
+  if(!window.supabase)$('view').textContent='Could not load Supabase. Check your internet connection and reload.';
+  else{
+    db=supabase.createClient(...cfg);
+    db.auth.onAuthStateChange((event,session)=>setTimeout(()=>{
+      const id=session?.user.id??null;
+      if(event!=='INITIAL_SESSION'&&id===me)return;
+      me=id;turn++;leave();sub=null;tab='Home';$('view').replaceChildren();
+      if(alerts){db.removeChannel(alerts);alerts=null}
+      if(me)alerts=db.channel('n'+me+Date.now()).on('postgres_changes',{event:'INSERT',schema:'public',table:'notifications',filter:'user_id=eq.'+me},()=>say('New activity ♡')).subscribe();
+      me?show('Home'):auth();
+    }));
+  }
+}catch(e){$('view').textContent='This browser blocked storage. Open the file in Chrome or Safari.'}
+</script></body></html>
